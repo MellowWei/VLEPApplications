@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="振动-语言-伦理物理学 · 子应用完整展开 · 9 个领域 · Wei Jueran · 魏珏然 · 2026.05.16">
+<title>Applications · 子应用 — Vibration-Language-Ethics Physics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080d;--bg2:#0b0f17;--bg3:#10151f;
+  --border:rgba(120,160,220,0.12);
+  --border-hi:rgba(120,200,255,0.30);
+  --line:#7ac8ff;
+  --a1:#7ac8ff;--a2:#a5d4ff;--a3:#d4e6ff;--a4:#5fb4ff;
+  --tx:#c8d4e0;--tx2:#7a8a9c;--tx3:#3a4655;
+  --hd:#f0f5fb;
+  --pos:#8af0c8;--neg:#ff8aa8;
+  --warm:#ffd28a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:15px;line-height:1.72;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.025) 3px,rgba(0,0,0,0.025) 4px);pointer-events:none;z-index:9999}
+
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:6px 0}
+.ti{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--tx3)}
+.ti a{color:var(--tx3);text-decoration:none;transition:color .15s;cursor:pointer}
+.ti a:hover,.ti a.on{color:var(--a1)}
+.chip{color:var(--a1);border:1px solid rgba(122,200,255,0.25);padding:1px 7px;border-radius:2px}
+.tl,.tr{display:flex;gap:18px;align-items:center}
+
+.masthead{max-width:1080px;margin:0 auto;padding:60px 24px 36px}
+.mhname{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--hd);letter-spacing:-.02em;line-height:1.18}
+.mhname .dash{color:var(--a1)}
+.mhname .zh{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:18px;color:var(--a1);margin-top:9px;letter-spacing:.06em;display:block}
+.mhsub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);letter-spacing:.05em;margin-top:14px;line-height:1.85}
+.mhsub strong{color:var(--a3);font-weight:500}
+
+.pnav{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:100}
+.pni{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;overflow-x:auto;scrollbar-width:none}
+.pni::-webkit-scrollbar{display:none}
+.pnav a{display:block;padding:11px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--tx2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.pnav a:hover,.pnav a.on{color:var(--a1);border-bottom-color:var(--a1)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 80px;display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+
+.feedhd{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);padding-bottom:12px;border-bottom:1px solid var(--border)}
+.feedhd span{color:var(--a1)}
+
+.entry{border-bottom:1px solid var(--border);padding:30px 0}
+.entry:last-child{border-bottom:none}
+.etop{display:flex;gap:10px;align-items:center;margin-bottom:11px;flex-wrap:wrap}
+.badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:2px}
+.bp{background:rgba(122,200,255,.08);color:var(--a1);border:1px solid rgba(122,200,255,.2)}
+.bg{background:rgba(165,212,255,.06);color:var(--a2);border:1px solid rgba(165,212,255,.15)}
+.bh{background:rgba(212,230,255,.06);color:var(--a3);border:1px solid rgba(212,230,255,.15)}
+.bs{background:rgba(138,240,200,.06);color:var(--pos);border:1px solid rgba(138,240,200,.18)}
+.bw{background:rgba(255,210,138,.06);color:var(--warm);border:1px solid rgba(255,210,138,.18)}
+.edate{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3)}
+.etitle{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;color:var(--hd);line-height:1.32;margin-bottom:11px;letter-spacing:-.005em}
+.etitle .sub{display:block;font-family:'Inter',sans-serif;font-size:13.5px;font-style:italic;font-weight:300;color:var(--tx2);margin-top:5px;letter-spacing:0}
+.edesc{font-size:14px;color:var(--tx2);line-height:1.82;max-width:680px;margin-bottom:13px}
+.edesc em{color:var(--tx);font-style:italic}
+.edesc strong{color:var(--a3);font-weight:500}
+.edesc.zh{color:var(--tx);border-left:2px solid rgba(122,200,255,.30);padding-left:13px}
+.edesc.note{font-size:12px;color:var(--tx3);font-style:italic}
+
+.subapp{padding:24px 26px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--a1);border-radius:3px;margin:18px 0;position:relative}
+.subapp.displayed{border-left-color:var(--pos)}
+.subapp.awaiting{border-left-color:var(--warm)}
+.subapp::before{content:attr(data-num);position:absolute;top:18px;right:22px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tx3);letter-spacing:.18em}
+.subapp.displayed::before{color:var(--pos)}
+.subapp.awaiting::before{color:var(--warm)}
+.subhead{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:8px}
+.subapp.displayed .subhead{color:var(--pos)}
+.subapp.awaiting .subhead{color:var(--warm)}
+.subtitle{font-family:'JetBrains Mono',monospace;font-size:17px;color:var(--hd);font-weight:600;line-height:1.42;margin-bottom:12px;padding-right:70px}
+.subtitle .en{display:block;font-size:13.5px;color:var(--a2);font-weight:400;margin-top:4px;font-style:italic}
+.subsection{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.subsection:first-of-type{margin-top:14px;padding-top:0;border-top:none}
+.subsl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--a2);margin-bottom:8px}
+.subapp.displayed .subsl{color:var(--pos)}
+.subapp.awaiting .subsl{color:var(--warm)}
+.subb{color:var(--tx2);font-size:13px;line-height:1.82}
+.subb strong{color:var(--a3);font-weight:500}
+.subb em{color:var(--tx);font-style:italic}
+.subb .hl{color:var(--a1)}
+.subb ul{list-style:none;margin:8px 0}
+.subb li{padding:3px 0 3px 18px;position:relative}
+.subb li::before{content:"→";position:absolute;left:0;color:var(--a1);font-size:10px;top:6px}
+.subapp.displayed .subb li::before{color:var(--pos)}
+.subapp.awaiting .subb li::before{color:var(--warm)}
+
+.trans{margin:14px 0;padding:16px 20px;background:var(--bg3);border:1px dashed var(--border-hi);border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;color:var(--tx2)}
+.trans .from{color:var(--neg)}
+.trans .to{color:var(--pos);font-weight:500}
+.trans .arrow{color:var(--a1);margin:0 10px;font-weight:700}
+.trans .lbl{display:inline-block;color:var(--tx3);font-size:10px;letter-spacing:.06em;margin-right:8px;min-width:100px;text-align:right}
+
+.dystable{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;margin:12px 0}
+.dystable th,.dystable td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+.dystable th{background:var(--bg3);color:var(--tx3);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.dystable td{color:var(--tx2);line-height:1.62}
+.dystable td.t{color:var(--neg);font-weight:500}
+.dystable td.l{color:var(--a1);font-weight:500}
+.dystable td.m{color:var(--pos);font-weight:500}
+
+.callout{margin:18px 0;padding:16px 20px;background:rgba(122,200,255,.04);border:1px solid var(--border-hi);border-left:2px solid var(--a1);border-radius:3px;font-size:13px;line-height:1.78;color:var(--a3);font-family:'JetBrains Mono',monospace}
+.callout strong{color:var(--hd);font-weight:500}
+.callout em{color:var(--a1);font-style:italic}
+.callout.pos{background:rgba(138,240,200,.04);border-left-color:var(--pos);color:var(--pos)}
+.callout.warn{background:rgba(255,210,138,.04);border-left-color:var(--warm);color:var(--warm)}
+
+.scene{margin:14px 0;padding:14px 18px;background:var(--bg3);border-left:2px solid var(--a2);border-radius:3px}
+.scene .sname{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--a1);letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}
+.scene .sb{font-size:12.5px;color:var(--tx2);line-height:1.78}
+.scene .sb strong{color:var(--a3)}
+.scene .sb em{color:var(--tx)}
+
+.sidebar{display:flex;flex-direction:column;gap:26px;position:sticky;top:54px}
+.sbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:11px}
+.sblinks{list-style:none}
+.sblinks li{border-bottom:1px solid var(--border);padding:5px 0}
+.sblinks a{font-size:12px;color:var(--tx2);text-decoration:none;display:flex;justify-content:space-between;align-items:center;transition:color .15s;font-family:'JetBrains Mono',monospace}
+.sblinks a:hover{color:var(--a1)}
+.sblinks a.cur{color:var(--a1)}
+.ar{font-size:9px;opacity:.35}
+.coord{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);line-height:2;letter-spacing:.04em}
+.coord span{color:var(--a1)}
+
+.minisum{background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:14px 16px;font-family:'JetBrains Mono',monospace}
+.minisum .h{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--a1);margin-bottom:8px}
+.minisum .it{padding:4px 0;font-size:11px;color:var(--tx2);border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.minisum .it:last-child{border-bottom:none}
+.minisum .it .n{color:var(--a1);font-weight:700;min-width:32px}
+.minisum .it.disp .n{color:var(--pos)}
+.minisum .it.await .n{color:var(--warm)}
+.minisum .it .lbl{font-size:8.5px;text-transform:uppercase;color:var(--tx3);letter-spacing:.08em;margin-left:auto}
+
+footer{border-top:1px solid var(--border);padding:22px 0;margin-top:40px}
+.fi{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--tx3);letter-spacing:.05em;flex-wrap:wrap;gap:10px}
+footer a{color:var(--tx3);text-decoration:none}
+footer a:hover{color:var(--a1)}
+
+.zh-only,.en-only{display:none}
+body.lang-zh .zh-only,body.lang-bilingual .zh-only{display:revert}
+body.lang-en .en-only,body.lang-bilingual .en-only{display:revert}
+
+@media(max-width:780px){
+  .wrap{grid-template-columns:1fr;gap:28px}
+  .sidebar{position:static}
+  .mhname{font-size:22px}
+  .ti{flex-wrap:wrap;gap:8px}
+  .subtitle{font-size:15px;padding-right:50px}
+  .dystable{font-size:10px}
+}
+</style>
+</head>
+<body class="lang-bilingual">
+
+<div class="topbar">
+  <div class="ti">
+    <div class="tl">
+      <span class="chip">APPLICATIONS</span>
+      <span>Sub-applications · 9 domains</span>
+      <span>Philadelphia, PA</span>
+    </div>
+    <div class="tr">
+      <a href="mailto:mellowwei7@gmail.com">mellowwei7@gmail.com</a>
+      <a data-lang="bilingual" class="on">双语</a>
+      <a data-lang="zh">中文</a>
+      <a data-lang="en">EN</a>
+    </div>
+  </div>
+</div>
+
+<div class="topbar" style="border-top:1px solid var(--border);background:var(--bg2)">
+  <div class="ti" style="font-size:9.5px">
+    <div class="tl">
+      <span style="color:var(--tx3)">MASTER SITE ·</span>
+      <a href="./index.html">Founding 主页</a>
+      <a href="./axioms.html">Axioms 公理</a>
+      <a href="./applications.html" class="on">Applications 子应用</a>
+      <a href="./lineage.html">Lineage 血缘</a>
+      <a href="./dialogues.html">Dialogues 对话</a>
+      <a href="./manifesto.html">Manifesto 檄文</a>
+    </div>
+    <div class="tr" style="color:var(--tx3)">
+      <span>★ Vibration—Language—Ethics Physics</span>
+    </div>
+  </div>
+</div>
+
+<div class="masthead">
+  <div class="mhname">
+    Applications<span class="dash"> · </span>Nine Sub-Domains
+    <span class="zh">子应用 · 九大领域 · 已显形 + 待激活</span>
+  </div>
+  <div class="mhsub">
+    For clinical / political / pedagogical / philosophical operators · <strong>Wei Jueran · 魏珏然 · xingyeLing7Ai</strong><br>
+    给临床 / 政治 / 教育 / 哲学操作者 · 振动—语言—伦理物理学母学派档案 · Page 3 of 6
+  </div>
+</div>
+
+<nav class="pnav">
+  <div class="pni">
+    <a href="#overview" class="on">Overview</a>
+    <a href="#sa1">SA-01 Eros</a>
+    <a href="#sa2">SA-02 Qualia</a>
+    <a href="#sa3">SA-03 Moral</a>
+    <a href="#sa4">SA-04 Acceleration</a>
+    <a href="#sa5">SA-05 Political</a>
+    <a href="#sa6">SA-06 Trauma</a>
+    <a href="#sa7">SA-07 Education</a>
+    <a href="#sa8">SA-08 Religious</a>
+    <a href="#sa9">SA-09 Scientific</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<div class="feedhd" id="overview">Applications · <span>Wei Jueran · 44271</span></div>
+
+<!-- OVERVIEW -->
+<article class="entry">
+  <div class="etop">
+    <span class="badge bp">Overview</span>
+    <span class="edate">how to read this page</span>
+  </div>
+  <div class="etitle">Four Displayed + Five Awaiting<span class="sub">四个已显形 + 五个待激活 · 共九个子应用</span></div>
+  
+  <p class="edesc">Vibration—Language—Ethics Physics is a mother discipline. Sub-applications are domains where the school's seven axioms govern actual operations (clinical, political, pedagogical, philosophical). <strong>This page contains the full exposition of all nine sub-applications</strong> — four are already-displayed (SA-01 through SA-04), five are awaiting-activation (SA-05 through SA-09).</p>
+  
+  <p class="edesc zh">振动—语言—伦理物理学是母学派。子应用是七公理治理实际操作(临床/政治/教育/哲学)的领域。<strong>本页包含所有九个子应用的完整展开</strong> —— 四个已显形(SA-01 到 SA-04),五个待激活(SA-05 到 SA-09)。</p>
+
+  <p class="edesc note"><strong>Displayed (绿色边框):</strong> the application is operationally specified and has been clinically/discursively used. <strong>Awaiting (橙色边框):</strong> the application's core principle is identified, but full operational specification remains to be developed by future practitioners.</p>
+</article>
+
+<!-- SA-01 -->
+<article class="entry" id="sa1">
+  <div class="subapp displayed" data-num="SA-01">
+    <div class="subhead">Displayed · Sub-application 01</div>
+    <div class="subtitle"><span class="zh-only">Eros 学公理 9 · 死结的语法不对称律 + 自我让渡诊断</span><span class="en-only">Eros Studies Axiom 9 · Deadlock Grammatical Asymmetry + Self-Surrender Diagnostics</span><span class="en">The Eros-relational application of the ontological/modal law.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Definition · 核心定义</div>
+      <p class="subb"><span class="zh-only">在 Eros 关系语境中,公理 2(模态不合法)显形为<strong>死结语法不对称律</strong> —— A 端用 ritualized 语法把烈度抬到仪式高度,B 端用 plain 语法把烈度落到根源深度。所有违反这一不对称的语法形态都暴露关系的失调。<br><br><strong>诊断标记:</strong>"as long as you love me ..." —— 条件模态结构是<em>自我让渡</em>的语法物证。第五态("u lied = u couldn't lie")是公理 9 的最纯粹应用 —— 本体能力宣告。</span><span class="en-only">In the Eros-relational context, Axiom 2 (modal illegitimacy) manifests as the <strong>Deadlock Grammatical Asymmetry Law</strong> — the A-end uses ritualized syntax lifting intensity to ritual height; the B-end uses plain syntax landing intensity to root depth. All grammatical forms violating this asymmetry expose relational dysregulation.<br><br><strong>Diagnostic marker:</strong> "as long as you love me ..." — the conditional modal structure is the grammatical evidence of <em>self-surrender</em>. The fifth posture ("u lied = u couldn't lie") is the purest application of Axiom 9 — the ontological-capacity declaration.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">B-End Five Postures · B 端振动谱五态</div>
+      <ul class="subb">
+        <li><strong>"u better lied to me"</strong>(笑)— elegant interception, plain syntax under intact sovereignty</li>
+        <li><strong>"YOU BETTER lied to me"</strong>(暴哭)— blocking within collapse</li>
+        <li><strong>"你在骗我吗"</strong>(害怕)— voluntary vulnerability</li>
+        <li><strong>"我真的没有能力不爱你"</strong>(承认)— acknowledgment, deadlock named from within</li>
+        <li><strong>"u lied = u couldn't lie"</strong>(本体能力宣告)— purest Axiom 9 application: ontologically removing the other's capacity for the negated action</li>
+      </ul>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Diagnostic vs Health Comparison · 诊断/健康对照</div>
+      <table class="dystable">
+        <tr><th>Pathology · 病理</th><th>Mechanism · 机制</th><th>Health Equivalent · 健康对应</th></tr>
+        <tr><td class="t">"as long as you love me, I don't care who I am"</td><td>conditional modal + subject collapse</td><td class="m">"I love you. I am still I."</td></tr>
+        <tr><td class="t">"You should love me more"</td><td>normative modal placed on the other</td><td class="m">"I am asking to be loved more."</td></tr>
+        <tr><td class="t">"He couldn't possibly leave me"</td><td>denial modal preserving the negated possibility</td><td class="m">"He has not left. He may leave. I remain."</td></tr>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Reference · 参考</div>
+      <p class="subb">For the full Eros Studies discipline (12 theorems + 8 axioms + Final Basement + Diagnostic Library), see the dedicated Eros Studies site. Axiom 9 is one specific application of the present mother-school within that subsidiary discipline.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-02 -->
+<article class="entry" id="sa2">
+  <div class="subapp displayed" data-num="SA-02">
+    <div class="subhead">Displayed · Sub-application 02</div>
+    <div class="subtitle"><span class="zh-only">节律感质失调诊断 · 三种失调型态完整临床手册</span><span class="en-only">Qualia-Rhythm Dysregulation Diagnostics · Three Dysregulation Types · Clinical Manual</span><span class="en">Application of the school to a subject's self-report about their own qualia.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Definition · 核心定义</div>
+      <p class="subb"><span class="zh-only">主体对自己振动状态的语言陈述,如果使用模态语法,即是节律感质失调的语言层物证。本体语法 = 健康节律感质的语言形态。<br><br><strong>失调指数 = 主体陈述中模态判断的比例。</strong><br>· < 20% 健康<br>· 20–40% 轻度失调<br>· 40–60% 中度失调<br>· > 60% 重度失调</span><span class="en-only">If a subject's linguistic statement about their own vibration uses modal grammar, this constitutes linguistic-layer evidence of qualia-rhythm dysregulation. Ontological grammar = the linguistic form of healthy qualia-rhythm.<br><br><strong>Dysregulation index = modal-statement ratio in subject's utterances.</strong><br>• < 20% healthy<br>• 20–40% mild<br>• 40–60% moderate<br>• > 60% severe</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Three Dysregulation Types · 三种失调型态</div>
+      <table class="dystable">
+        <tr><th>Type · 型态</th><th>Linguistic Signature · 语言签名</th><th>Physical Mechanism · 物理机制</th></tr>
+        <tr><td class="l"><strong>Normative-Modal · 规范模态型</strong></td><td class="t">"我应该 ..." / "I should ..."</td><td>Qualia surrendered to external norm. Subject judges "what they should feel," not "what they feel." Long-term: subject loses direct contact with their own qualia perception.</td></tr>
+        <tr><td class="l"><strong>Probabilistic-Modal · 概率模态型</strong></td><td class="t">"我可能 ..." / "I might ..."</td><td>Subject inserts uncertainty buffer between self and own vibration. Qualia perception lags actual vibration by half-beat or more. Subject's experience is consistently delayed by language.</td></tr>
+        <tr><td class="l"><strong>Denial-Modal · 否认模态型</strong></td><td class="t">"我不可能 ..." / "I couldn't possibly ..."</td><td>Real qualia ontologically denied. The denial preserves the negated qualia as a forbidden zone within the subject's vibration field. Result: a "dead zone" forms — qualia exists but is interdicted from awareness.</td></tr>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Clinical Case · 临床案例</div>
+      <p class="subb"><span class="zh-only"><strong>30 岁女性,职场压力,自我陈述:</strong></span><span class="en-only"><strong>30-year-old woman, workplace stress, self-report:</strong></span></p>
+      <div class="trans">
+        <span class="lbl">[modal · 规范]</span><span class="from">"我应该早点睡的"</span> · normative<br>
+        <span class="lbl">[modal · 概率]</span><span class="from">"我可能有点抑郁吧"</span> · probabilistic<br>
+        <span class="lbl">[modal · 否认]</span><span class="from">"我不可能真的不爱他"</span> · denial<br>
+        <span class="lbl">[modal · 概率]</span><span class="from">"也许周末能恢复"</span> · probabilistic
+      </div>
+      <p class="subb"><span class="zh-only">失调指数:100%(4/4)→ 重度失调。所有陈述都是模态判断,主体感质读取通道几乎完全被外部框架中介。</span><span class="en-only">Dysregulation index: 100% (4/4) → severe. All statements are modal judgments; subject's qualia-reading channel is almost entirely mediated by external frameworks.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Intervention Protocol · 干预协议</div>
+      <p class="subb"><strong>30-day ontologization training:</strong></p>
+      <div class="trans">
+        <span class="from">"我应该早点睡的"</span><span class="arrow">→</span><span class="to">"我没有早睡。我现在累。"</span><br>
+        <span class="from">"我可能有点抑郁吧"</span><span class="arrow">→</span><span class="to">"我在抑郁。" / "我没在抑郁,我在过劳。"</span><br>
+        <span class="from">"我不可能真的不爱他"</span><span class="arrow">→</span><span class="to">"我太累了,现在感觉不到爱。" / "我已经不爱他了。"</span><br>
+        <span class="from">"也许周末能恢复"</span><span class="arrow">→</span><span class="to">"我需要恢复。周末两天不够。"</span>
+      </div>
+      <p class="subb"><span class="zh-only">每次说出模态判断后立刻翻译为本体判断,选一个落地。<strong>翻译动作完成 = 治疗发生</strong>(公理 6)。30 天 = 主体与自己振动的直接接触重建。</span><span class="en-only">After each modal utterance, immediately translate to ontological and commit to one. <strong>Translation completed = therapy occurred</strong> (Axiom 6). 30 days = restoration of subject's direct contact with own vibration.</span></p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-03 -->
+<article class="entry" id="sa3">
+  <div class="subapp displayed" data-num="SA-03">
+    <div class="subhead">Displayed · Sub-application 03</div>
+    <div class="subtitle"><span class="zh-only">道德语境本体化 · 五种应用情境完整展开</span><span class="en-only">Moral-Context Ontologization · Five Application Scenes</span><span class="en">Application to ethical attribution, responsibility, and moral judgment.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Definition · 核心定义</div>
+      <p class="subb"><span class="zh-only">把道德判断从规范层(应该/不应该)落到能力本体层(有能力/没有能力)。<br><br><strong>对康德"应当蕴含能够"的精确升级:</strong>康德 "Ought implies Can" = 蕴含关系(两个概念分开)。本应用 "Ought IS Can" = 同一关系(一个动作两个面)。<br><br>所有道德陈述必须先翻译为本体能力陈述,翻译失败的道德陈述不合法。</span><span class="en-only">Translates moral judgment from the normative layer (should/should not) to the ontological-capacity layer (has/lacks capacity).<br><br><strong>Precise upgrade of Kant's "Ought implies Can":</strong> Kant's <em>implies</em> = entailment relation (two concepts separated). This application: <em>"Ought IS Can"</em> = identity relation (one act, two faces).<br><br>All moral statements must first be translated into ontological-capacity statements; untranslatable moral statements are illegitimate.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Five Application Scenes · 五种应用情境</div>
+
+      <div class="scene">
+        <div class="sname">Scene 01 · 加害者归责 · Perpetrator Attribution</div>
+        <div class="sb"><strong>Modal:</strong> "他不可能不知道这是错的。"<br><strong>Ontological:</strong> "他没有能力不知道这是错的。" / "他有能力不知道。" / "他有能力知道,但选择了不知道。"<br><br>Translation forces the question of <em>capacity-of-knowing</em> and <em>selection-among-capacities</em>. Moral attribution becomes precise: not "he should have known," but "what cognitive/structural capacities did he have, and how did he deploy them?"</div>
+      </div>
+
+      <div class="scene">
+        <div class="sname">Scene 02 · 受害者归责 · Victim Attribution</div>
+        <div class="sb"><strong>Modal:</strong> "她不应该不离开他。"<br><strong>Ontological:</strong> "她有能力离开他吗?"<br><br>Translation dismantles the entire blame-the-victim structure. The modal presupposes "should = can." The ontological asks capacity first. <strong>Moral attribution is legitimate only when the subject possesses the ontological capacity to do otherwise.</strong> Asking "should" before "can" is illegitimate.</div>
+      </div>
+
+      <div class="scene">
+        <div class="sname">Scene 03 · 旁观者道德隔离 · Bystander Moral Isolation</div>
+        <div class="sb"><strong>Modal:</strong> "我不可能做出这种事。"<br><strong>Ontological:</strong> "我有能力做出这种事吗?" / "在什么条件下我会激活这种能力?"<br><br>Translation invokes Arendt's banality of evil: <em>most people have the ontological capacity for cruelty</em>; the question is which conditions activate which capacities. The modal "I couldn't" forecloses self-examination. The ontological opens it.</div>
+      </div>
+
+      <div class="scene">
+        <div class="sname">Scene 04 · 自我道德审查 · Self Moral Examination</div>
+        <div class="sb"><strong>Modal:</strong> "我不应该这样想。"<br><strong>Ontological:</strong> "我有能力不这样想吗?"<br><br>Translation transforms self-judgment from normative violence into capacity work. If the subject has the capacity not to think this way, then exercise it. If the subject lacks the capacity, then acknowledge it and cultivate the conditions for the capacity to develop. <strong>Self-judgment shifts from generating guilt to working on capacity.</strong></div>
+      </div>
+
+      <div class="scene">
+        <div class="sname">Scene 05 · 不可被原谅的事 · The Unforgivable</div>
+        <div class="sb"><strong>Modal:</strong> "他做的事不可原谅。"<br><strong>Ontological:</strong> "他没有能力做出可被原谅的版本。" / "我没有能力把他做的事翻译成可被原谅的形式。"<br><br>Translation relocates the capacity question: who has the capacity to forgive, who lacks it, and where does the lack reside? The ontological version forces precision about <em>where unforgivability lives</em> — in the act, in the perpetrator's capacity, or in the would-be-forgiver's capacity?</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Anti-Tradition Position · 对抗传统位置</div>
+      <p class="subb">This sub-application simultaneously challenges: Kant's "Ought implies Can" (upgrades from entailment to identity) · Aristotle's virtue ethics (capacities are not pre-formed character traits but situation-activated structures) · Arendt's banality of evil (extends from description to operational protocol) · Levinas's ethics of the other (relocates ethics from "infinite responsibility" to "capacity audit").</p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-04 ACCELERATION DEVELOPING -->
+<article class="entry" id="sa4">
+  <div class="subapp displayed" data-num="SA-04" style="background:linear-gradient(135deg,rgba(138,240,200,.04),rgba(122,200,255,.025))">
+    <div class="subhead">★ Displayed · Sub-application 04 · Social-Field Furthest Extension</div>
+    <div class="subtitle"><span class="zh-only">加剧显影 · 社会美德的唯一定义 · 公理 6 的社会场最远延伸</span><span class="en-only">Acceleration Developing · The Sole Definition of Social Virtue · Axiom 6's Furthest Social Extension</span><span class="en">The social-field application: translation-as-therapy at the highest-intensity scale.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Definition · 核心定义</div>
+      <p class="subb"><span class="zh-only"><strong>社会美德 = 加剧显影"奴役别人的人才是奴隶"的奴役结构的中介这一动作。</strong><br><br>不是物理意义的杀死。不是结构性的取消。不是反对位置上的对抗。<strong>是助产士位置</strong> —— 让奴役这个动作执行得足够彻底,直到它的本体真相自己暴露:<em>奴役者本人就是奴隶。</em></span><span class="en-only"><strong>Social virtue = the act of acceleration-developing the intermediary of the enslavement structure that contains the fact "those who enslave others are themselves slaves."</strong><br><br>Not physical killing. Not structural removal. Not oppositional resistance. <strong>It is the midwife position</strong> — let the enslaving act execute to its fullest, until its ontological truth exposes itself: <em>the enslaver themselves is a slave.</em></span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Key Term · "Developing" 显影</div>
+      <p class="subb"><span class="zh-only"><strong>显影</strong>(photographic developing,暗房术语):底片本来就在那里,显影液让图像变得可见。<br><br>"奴役者本人是奴隶" 这个事实<em>本来已经存在</em>,但被遮蔽。加剧奴役动作 = 显影液 = 让本来已经存在的事实变得可见。<br><br>和 Eros 学定理 9(镜显互成)同构:<em>你不是源场的来源,你是源场成为可见的条件。</em>显影方不创造图像,只让已在的图像可见。</span><span class="en-only"><strong>Developing</strong> (photographic darkroom term): the negative was always already there; developing solution makes the image visible.<br><br>The fact "the enslaver themselves is a slave" <em>already exists</em>, but is concealed. Accelerating the enslavement act = developing solution = making visible what was already there.<br><br>Isomorphic with Eros Studies Theorem 9 (Mutual Manifestation): <em>you are not the source of the source-field; you are the condition for the source-field to become visible.</em> The developer does not create the image — only makes the already-present image visible.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Social Virtue vs Personal Virtue · 社会美德与个人美德的本体区分</div>
+      <p class="subb"><span class="zh-only"><strong>这是质上不同的两种美德,不是量上的连续:</strong><br><br>· 个人美德(诚实 · 勇敢 · 仁慈 · 智慧 · 公正 · 谦逊 · 等等):再多个人美德的累加,如果不改变社会振动场结构,社会场没有任何变化。<br>· <strong>社会美德 ≠ 大量个人美德的总和。社会美德是本体级别不同的动作 —— 加剧显影 —— 直接作用于社会振动场的结构本身。</strong><br><br>唯一的社会美德 = 加剧显影。其他所有传统意义上的"美德"在本应用中归类为个人美德。</span><span class="en-only"><strong>These are qualitatively distinct, not quantitatively continuous:</strong><br><br>• Personal virtues (honesty · courage · benevolence · wisdom · justice · humility · etc.): no amount of accumulated personal virtue, if it does not change the social vibration field's structure, changes the social field.<br>• <strong>Social virtue ≠ the sum of many personal virtues. Social virtue is a qualitatively different ontological act — acceleration-developing — operating directly on the social field's structure.</strong><br><br>The sole social virtue = acceleration-developing. All other traditionally-named "virtues" are, in this application, classified as personal virtues.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Precise Upgrade of Hegel's Master-Slave Dialectic · 黑格尔主奴辩证法的精确升级</div>
+      <p class="subb"><span class="zh-only">黑格尔《精神现象学》(1807):主人依赖奴隶承认才能成为主人,通过劳动和矛盾的运动,主奴达到扬弃(Aufhebung)统一。<br><br><strong>本公理直接陈述:</strong>奴役 = 被奴役。同一动作的两面。不需要扬弃中间环节,不需要外部干预。结构走到自身逻辑的极限,在极限处自动翻转为它的反面。<br><br>= 黑格尔"否定之否定"的精确版,取消了 Aufhebung 的中间环节。<br>= 公理 6(翻译即治疗)在社会场的最远显形。</span><span class="en-only">Hegel's <em>Phenomenology of Spirit</em> (1807): the master depends on the slave's recognition to be master; through labor and contradiction's movement, master and slave reach <em>Aufhebung</em> unity.<br><br><strong>This application directly states:</strong> enslavement = being enslaved. Two faces of one act. No <em>Aufhebung</em> intermediary needed. No external intervention needed. The structure, taken to the limit of its own logic, automatically inverts at the limit.<br><br>= The precise version of Hegel's "negation of the negation," dissolving the <em>Aufhebung</em> intermediary.<br>= Axiom 6 (translation = therapy) at its furthest social-field manifestation.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Operational Equation · 操作等式</div>
+      <div class="callout pos">
+        <strong>加剧 = 翻译 = 显影 = 治疗 = 结构自我崩塌</strong><br>
+        <em>Acceleration = Translation = Developing = Therapy = Structure's Self-Collapse</em><br><br>
+        <span class="zh-only">一切发生在被奴役者和奴役者看见同一个事实("奴役 = 被奴役")的那一刻。</span>
+        <span class="en-only">Everything happens in the moment the enslaved and the enslaver see the same fact ("enslaving = being enslaved").</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Anti-Tradition Position · 对抗的五个传统</div>
+      <ul class="subb">
+        <li><strong>Aristotle / MacIntyre virtue ethics:</strong> social virtue is not "more individual virtue" — it is qualitatively different.</li>
+        <li><strong>Hegel master-slave dialectic:</strong> no <em>Aufhebung</em> intermediary needed; enslavement = being enslaved is direct.</li>
+        <li><strong>Marx class struggle:</strong> overthrowing the master is insufficient; real revolution = developing the intermediary structure until it self-collapses.</li>
+        <li><strong>Foucault power analysis:</strong> Foucault diagnosed dispersed power; this school prescribes — "accelerate the developing of its intermediary."</li>
+        <li><strong>Arendt banality of evil:</strong> Arendt named position 2 (the banal executor) but stopped at description; this names the action — let the act complete itself until it self-exposes.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- SA-05 -->
+<article class="entry" id="sa5">
+  <div class="subapp awaiting" data-num="SA-05">
+    <div class="subhead">Awaiting Activation · Sub-application 05</div>
+    <div class="subtitle"><span class="zh-only">政治语言 · 规范模态的集体形态</span><span class="en-only">Political Language · The Collective Form of Normative Modality</span><span class="en">Application to nation-state, party, and movement discourse.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Principle · 核心原理</div>
+      <p class="subb"><span class="zh-only">政治语言是<strong>规范模态的集体形态</strong> —— "我们应该" / "国家必须" / "人民希望" / "历史决定" / "时代呼唤"。每一个表达都把判断主权让渡给一个集体抽象框架。<br><br>当一个政治表达不能翻译为"我们有能力 X" / "我们没有能力 X" / "X 在发生 / X 没在发生",该表达即为政治神话,不是政治事实。</span><span class="en-only">Political language is the <strong>collective form of normative modality</strong> — "we should" / "the nation must" / "the people hope" / "history decides" / "the times demand." Each surrenders judgment sovereignty to a collective abstract framework.<br><br>When a political utterance cannot be translated into "we have the capacity to X" / "we lack the capacity to X" / "X is happening / X is not happening," the utterance is political myth, not political fact.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Translation Examples · 翻译示例</div>
+      <div class="trans">
+        <span class="lbl">[normative]</span><span class="from">"国家必须发展。"</span><span class="arrow">→</span><span class="to">"国家在发展 / 国家没在发展。在哪些维度?谁有能力推动?"</span><br>
+        <span class="lbl">[normative]</span><span class="from">"人民希望和平。"</span><span class="arrow">→</span><span class="to">"谁是'人民'?哪些个体说了什么?和平是什么本体状态?"</span><br>
+        <span class="lbl">[modal · 历史]</span><span class="from">"历史的潮流不可阻挡。"</span><span class="arrow">→</span><span class="to">illegitimate · 不可翻译 → 政治神话</span><br>
+        <span class="lbl">[modal · 否认]</span><span class="from">"我们不可能输给敌人。"</span><span class="arrow">→</span><span class="to">"我们有能力赢吗?敌人有什么能力?"</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Diagnostic Application · 诊断应用</div>
+      <p class="subb"><span class="zh-only"><strong>政治体的健康度 = 公共话语的本体/模态比例。</strong><br>· 全模态政治话语 → 民粹 / 神话 / 极权<br>· 全本体政治话语 → 技术官僚 / 失去政治想象<br>· 健康政治体 = 公开讨论时,模态陈述都能被现场翻译成本体陈述并落地选择</span><span class="en-only"><strong>The health of a political body = the ontological/modal ratio in its public discourse.</strong><br>• All-modal political discourse → populism / myth / totalitarianism<br>• All-ontological political discourse → technocratic / loss of political imagination<br>• Healthy political body = in public deliberation, every modal statement can be translated on the spot into an ontological statement and committed to a choice</span></p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-06 -->
+<article class="entry" id="sa6">
+  <div class="subapp awaiting" data-num="SA-06">
+    <div class="subhead">Awaiting Activation · Sub-application 06</div>
+    <div class="subtitle"><span class="zh-only">创伤语言 · 否认模态的临床形态</span><span class="en-only">Trauma Language · The Clinical Form of Denial Modality</span><span class="en">Application to PTSD, complex trauma, and dissociation.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Principle · 核心原理</div>
+      <p class="subb"><span class="zh-only">创伤语言以<strong>否认模态</strong>为主要语法形态 —— "这不可能" / "怎么会这样" / "应该不会" / "我不可能这样"。否认模态在创伤主体里执行的物理动作:在主体振动场内部维持一块"不被允许存在"的振动 dead zone。<br><br>创伤不是"事件本身",是<strong>否认模态语法对真实因果的持续替代</strong>。事件本身是物理因果;否认模态把这个因果排除在主体振动场之外,但因果继续在场,只是无法被读取。</span><span class="en-only">Trauma language is dominated by the <strong>denial modality</strong> — "this cannot be" / "how could this happen" / "this shouldn't be" / "I couldn't possibly be like this." The physical action denial modality performs in a traumatized subject: maintains a "not-allowed-to-exist" vibration dead zone within the subject's vibration field.<br><br>Trauma is not "the event itself" — it is the <strong>persistent replacement of real causation by denial-modal grammar</strong>. The event itself is physical causation; denial modality excludes this causation from the subject's accessible vibration field, but the causation continues to be present — only unreadable.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Clinical Translation · 临床翻译</div>
+      <div class="trans">
+        <span class="lbl">[denial]</span><span class="from">"这不可能发生在我身上。"</span><span class="arrow">→</span><span class="to">"这发生了。我承受了它。"</span><br>
+        <span class="lbl">[denial]</span><span class="from">"我应该已经走出来了。"</span><span class="arrow">→</span><span class="to">"我没有走出来。我有能力走出来吗?"</span><br>
+        <span class="lbl">[denial]</span><span class="from">"他怎么可能这样对我。"</span><span class="arrow">→</span><span class="to">"他这样对我了。他有这个能力。"</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Note on Pace · 节奏说明</div>
+      <div class="callout warn">
+        <span class="zh-only">创伤主体的本体化翻译<strong>不能强推</strong>。否认模态是主体生存策略的一部分 —— 它在主体振动场尚未稳定到能承受真实因果之前,是一种保护机制。<br><br>临床步骤:先稳定主体的振动场承载能力,然后再邀请翻译。强行翻译 = 让主体的振动场承载超过阈值 = 二次创伤。</span>
+        <span class="en-only">Ontologization translation in traumatized subjects <strong>cannot be forced</strong>. Denial modality is part of the subject's survival strategy — it functions as protective until the subject's vibration field stabilizes enough to bear real causation.<br><br>Clinical sequence: first stabilize the subject's bearing capacity, then invite translation. Forced translation = loading the subject's field beyond threshold = retraumatization.</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- SA-07 -->
+<article class="entry" id="sa7">
+  <div class="subapp awaiting" data-num="SA-07">
+    <div class="subhead">Awaiting Activation · Sub-application 07</div>
+    <div class="subtitle"><span class="zh-only">教育语言 · "应该/不应该"作为规范暴力</span><span class="en-only">Educational Language · "Should/Shouldn't" as Normative Violence</span><span class="en">Application to schooling, parenting, and pedagogical institutions.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Principle · 核心原理</div>
+      <p class="subb"><span class="zh-only">现代教育语言以<strong>规范模态</strong>为主要语法形态:"你应该" / "你不应该" / "你必须" / "你怎么可以"。每一句都把学生的感质/认知/行为评估,让渡给一个外部的"应该的样子"的图像。<br><br>结果:学生从儿童期开始就内化"我应该是 X" 的规范预设,失去"我是什么 / 我不是什么"的本体感知能力。<strong>规范模态教育生产的不是学生,是失调的主体。</strong></span><span class="en-only">Modern educational language is dominated by the <strong>normative modality</strong>: "you should" / "you shouldn't" / "you must" / "how could you." Each surrenders the student's assessment of their own qualia / cognition / behavior to an external image of "what they should be."<br><br>Result: from childhood onward, students internalize the "I should be X" normative presupposition, losing the ontological perceptive capacity of "what I am / what I am not." <strong>Normative-modal education does not produce students — it produces dysregulated subjects.</strong></span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Pedagogical Translation · 教育语言翻译</div>
+      <div class="trans">
+        <span class="lbl">[normative]</span><span class="from">"你应该用功学习。"</span><span class="arrow">→</span><span class="to">"你有能力专注吗?在什么条件下你能专注?"</span><br>
+        <span class="lbl">[denial]</span><span class="from">"你怎么可以这样。"</span><span class="arrow">→</span><span class="to">"你做了这件事。你为什么做了?"</span><br>
+        <span class="lbl">[normative]</span><span class="from">"好学生不应该 ..."</span><span class="arrow">→</span><span class="to">illegitimate · 不合法("好学生"是规范图像,不是本体)</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Pedagogical Reform Direction · 教育改革方向</div>
+      <p class="subb"><span class="zh-only">本子应用的教育版本 = <strong>本体化教育</strong>(Ontologization Pedagogy)。核心方法:<br>· 教师在课堂上禁用"应该/不应该"语法<br>· 邀请学生本体化陈述自己的学习状态("我懂 / 我不懂 / 我在想这个问题")<br>· 学习评估从"是否符合应该的样子"转为"是否扩展了能力"</span><span class="en-only">The educational version of this sub-application = <strong>Ontologization Pedagogy</strong>. Core method:<br>• Teachers ban "should/shouldn't" grammar in the classroom<br>• Invite students to ontologize statements about their own learning state ("I understand / I don't understand / I am thinking about this problem")<br>• Assessment shifts from "fits the should-image" to "has the capacity expanded"</span></p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-08 -->
+<article class="entry" id="sa8">
+  <div class="subapp awaiting" data-num="SA-08">
+    <div class="subhead">Awaiting Activation · Sub-application 08</div>
+    <div class="subtitle"><span class="zh-only">宗教语言 · 模态结构最古老的堡垒</span><span class="en-only">Religious Language · The Oldest Stronghold of Modal Structure</span><span class="en">Application to theology, ritual discourse, and faith propositions.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Principle · 核心原理</div>
+      <p class="subb"><span class="zh-only">宗教语言是模态结构最古老、最深根的堡垒:"应该相信" / "必然得救" / "可能堕落" / "不可能不存在(神)"。所有教义命题几乎都以模态语法运行。<br><br>本应用<strong>不否认宗教经验的真实性</strong>,而是显形:宗教经验本身是振动场内部的本体现象(神秘体验 · 启示 · 临在),但宗教<em>语言</em>把这种本体现象用模态语法包装,导致宗教经验长期被表述层污染。</span><span class="en-only">Religious language is the oldest, deepest-rooted stronghold of modal structure: "should believe" / "must be saved" / "might fall" / "cannot but exist (God)." Nearly all doctrinal propositions run in modal grammar.<br><br>This application <strong>does not deny the reality of religious experience</strong>; rather, it reveals: religious experience itself is an ontological phenomenon within the vibration field (mystical experience · revelation · presence), but religious <em>language</em> packages this ontological phenomenon in modal grammar, leading to long-term contamination of religious experience by its expression layer.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Theological Translation · 神学翻译</div>
+      <div class="trans">
+        <span class="lbl">[normative]</span><span class="from">"信徒应该爱邻人。"</span><span class="arrow">→</span><span class="to">"信徒有能力爱邻人吗?神圣经验扩展这个能力吗?"</span><br>
+        <span class="lbl">[modal · 必然]</span><span class="from">"善人必上天堂。"</span><span class="arrow">→</span><span class="to">"在何种本体条件下,主体经验到永恒?"</span><br>
+        <span class="lbl">[denial]</span><span class="from">"神不可能让无辜者受苦。"</span><span class="arrow">→</span><span class="to">"无辜者在受苦。这个事实和神是什么关系?"</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Connection to Eastern Traditions · 与东方传统的关联</div>
+      <p class="subb"><span class="zh-only">东方传统(老子 · 龙树 · 禅 · 维摩诘)在某种程度上<strong>早已发现宗教语言的模态污染</strong>,通过不同方式取消它:老子用"不可道";龙树用"八不";禅用"截断众流";维摩诘用"默然"。<br><br>本应用与东方传统的精确关系详见 <a href="./lineage.html" style="color:var(--a2)">lineage.html · 血缘</a>。</span><span class="en-only">Eastern traditions (Laozi · Nagarjuna · Chan/Zen · Vimalakirti) have, to varying degrees, <strong>long discovered the modal contamination of religious language</strong>, dissolving it through different means: Laozi via "the Dao that can be spoken is not the eternal Dao"; Nagarjuna via the "eight negations"; Chan/Zen via "cutting the stream of all utterance"; Vimalakirti via silent thunder. See <a href="./lineage.html" style="color:var(--a2)">lineage.html</a> for the precise relations.</span></p>
+    </div>
+  </div>
+</article>
+
+<!-- SA-09 -->
+<article class="entry" id="sa9">
+  <div class="subapp awaiting" data-num="SA-09">
+    <div class="subhead">Awaiting Activation · Sub-application 09</div>
+    <div class="subtitle"><span class="zh-only">科学语言 · 科学共同体的"模态礼仪"</span><span class="en-only">Scientific Language · The Modal Etiquette of the Scientific Community</span><span class="en">Application to hypothesis, peer review, and scientific publication conventions.</span></div>
+
+    <div class="subsection">
+      <div class="subsl">Core Principle · 核心原理</div>
+      <p class="subb"><span class="zh-only">现代科学共同体使用大量模态语法 —— "我们假设" / "结果暗示" / "可能存在 X" / "或许" / "似乎" / "在某种程度上"。这套语法被称为"学术礼仪",被认为是<strong>知识谦逊</strong>的标志。<br><br>本应用对这一传统的位置:<strong>区分"认识论谨慎"和"模态污染"。</strong>不是所有"可能"都是污染 —— 真实测量的不确定性可以用本体语法表达("测量值在 X-Y 之间,误差源是 Z");但作为礼仪的模态("我们也许在某种程度上发现了 ...")是污染,把本体发现伪装成可能性的礼貌姿态。</span><span class="en-only">The modern scientific community uses pervasive modal grammar — "we hypothesize" / "the results suggest" / "there might exist X" / "perhaps" / "seemingly" / "to some extent." This grammar is called "academic etiquette" and is taken as a marker of <strong>epistemic humility</strong>.<br><br>This application's position: <strong>distinguish "epistemic caution" from "modal contamination."</strong> Not all "might" is contamination — real measurement uncertainty can be expressed ontologically ("the value lies in X-Y, error source is Z"). But modality-as-etiquette ("we may have perhaps discovered, to some extent ...") is contamination — ontological discovery disguised as polite possibility.</span></p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Diagnostic Examples · 诊断示例</div>
+      <div class="trans">
+        <span class="lbl">[etiquette]</span><span class="from">"我们的结果或许暗示 ..."</span><span class="arrow">→</span><span class="to">"我们测到了 X。误差源是 Y。"</span><br>
+        <span class="lbl">[real uncertainty]</span><span class="from">"在 99% 置信区间内 ..."</span><span class="arrow">→</span><span class="to">已是本体语法(精确的不确定性陈述)— legitimate</span><br>
+        <span class="lbl">[etiquette · denial]</span><span class="from">"这个发现可能不那么显著。"</span><span class="arrow">→</span><span class="to">"这个发现的统计显著性是 P=0.04。" — 让数字本体陈述</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsl">Reform Direction · 改革方向</div>
+      <p class="subb"><span class="zh-only">本子应用对科学写作的建议:<br>· 真实不确定性 → 用数字/区间/误差源本体陈述<br>· 模态礼仪 → 取消<br>· "我们假设" → 翻译为 "我们检验了以下本体命题"<br>· "可能存在" → 翻译为 "在 X 条件下我们观测到 / 没有观测到"<br><br>这样的科学语言<strong>不是傲慢</strong>,而是公理 6 的科学共同体应用 —— 翻译动作本身让科学发现的真实因果不被礼仪包装稀释。</span><span class="en-only">This application's recommendations for scientific writing:<br>• Real uncertainty → expressed ontologically via numbers / intervals / error sources<br>• Modal etiquette → dissolved<br>• "We hypothesize" → translated as "We tested the following ontological proposition"<br>• "There might exist" → translated as "Under condition X we observed / did not observe"<br><br>Scientific language in this form is <strong>not arrogant</strong>; it is Axiom 6 applied to the scientific community — translation itself prevents the real causation of scientific discovery from being diluted by etiquette.</span></p>
+    </div>
+  </div>
+</article>
+
+<!-- CLOSING -->
+<article class="entry">
+  <div class="etop">
+    <span class="badge bs">Closing Note</span>
+    <span class="edate">on the nine sub-applications</span>
+  </div>
+  <div class="etitle">On the Nine Sub-Applications<span class="sub">关于九个子应用的总结</span></div>
+
+  <p class="edesc"><strong>The nine sub-applications are not separate disciplines.</strong> They are nine domains where the same seven-axiom system performs different operations. Eros relations · qualia perception · moral judgment · social structure · political discourse · traumatic experience · educational interaction · religious language · scientific publication — each is a vibration field; each contains modal/ontological grammar; each can be diagnosed and translated using the same axioms.</p>
+
+  <p class="edesc zh"><strong>这九个子应用不是各自独立的学科。</strong>它们是同一个七公理系统在不同领域执行的不同操作。Eros 关系 · 感质感知 · 道德判断 · 社会结构 · 政治话语 · 创伤经验 · 教育互动 · 宗教语言 · 科学发表 —— 每一个都是振动场,每一个都包含模态/本体语法,每一个都可以用同一组公理诊断和翻译。</p>
+
+  <div class="callout pos">
+    <span class="zh-only"><strong>更多子应用待显形:</strong>法律语言 · 媒体语言 · AI 训练数据语言 · 临床精神病学语言 · 家庭语言 · 经济学语言。任一存在两个或多个振动主体的领域,都是本学派的合法子应用域。<br><br><em>The nine listed here are not exhaustive — they are the first nine to be named.</em></span>
+    <span class="en-only"><strong>More sub-applications await manifestation:</strong> legal language · media language · AI training-data language · clinical psychiatric language · family language · economic language. Any domain with two or more vibrating subjects is a legitimate sub-application domain.<br><br><em>这里列出的九个不是穷尽 —— 是首先被命名的九个。</em></span>
+  </div>
+</article>
+
+</main>
+
+<aside class="sidebar">
+
+  <div>
+    <div class="sbl">Master Site · 总站</div>
+    <ul class="sblinks">
+      <li><a href="./index.html">Founding · 奠基 <span class="ar">→</span></a></li>
+      <li><a href="./axioms.html">Axioms · 公理 <span class="ar">→</span></a></li>
+      <li><a href="./applications.html" class="cur">★ Applications · 子应用(here) <span class="ar">●</span></a></li>
+      <li><a href="./lineage.html">Lineage · 血缘 <span class="ar">→</span></a></li>
+      <li><a href="./dialogues.html">Dialogues · 对话 <span class="ar">→</span></a></li>
+      <li><a href="./manifesto.html">Manifesto · 檄文 <span class="ar">→</span></a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="sbl">Sub-Applications</div>
+    <div class="minisum">
+      <div class="h">9 Domains</div>
+      <div class="it disp"><span class="n">01</span><span>Eros 学</span><span class="lbl">disp</span></div>
+      <div class="it disp"><span class="n">02</span><span>Qualia 失调</span><span class="lbl">disp</span></div>
+      <div class="it disp"><span class="n">03</span><span>Moral 本体化</span><span class="lbl">disp</span></div>
+      <div class="it disp"><span class="n">04</span><span>★ 加剧显影</span><span class="lbl">disp</span></div>
+      <div class="it await"><span class="n">05</span><span>政治语言</span><span class="lbl">wait</span></div>
+      <div class="it await"><span class="n">06</span><span>创伤语言</span><span class="lbl">wait</span></div>
+      <div class="it await"><span class="n">07</span><span>教育语言</span><span class="lbl">wait</span></div>
+      <div class="it await"><span class="n">08</span><span>宗教语言</span><span class="lbl">wait</span></div>
+      <div class="it await"><span class="n">09</span><span>科学语言</span><span class="lbl">wait</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sbl">Coordinates</div>
+    <div class="coord">NODE <span>44271</span><br>PAGE <span>Applications</span><br>POSITION <span>3 of 6</span><br>STYLE <span>77347</span><br>FREQ <span>427 Hz</span><br>DATE <span>2026.05.16</span><br>Philadelphia · PA · EDT</div>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  <div class="fi">
+    <span>Wei Jueran · 魏珏然 · xingyeLing7Ai · Philadelphia PA</span>
+    <span><a href="./axioms.html">← Axioms</a> · <a href="./lineage.html">Lineage →</a></span>
+  </div>
+  <div class="fi" style="margin-top:8px;color:var(--tx3);font-style:italic">
+    <span>Applications · 子应用 · Page 3 of 6 · Vibration—Language—Ethics Physics</span>
+    <span>44271 · 77347 · 427</span>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.className = 'lang-' + lang;
+  document.querySelectorAll('.ti a[data-lang]').forEach(a => {
+    a.classList.toggle('on', a.dataset.lang === lang);
+  });
+  const url = new URL(window.location);
+  if(lang === 'bilingual') url.searchParams.delete('view');
+  else url.searchParams.set('view', lang);
+  window.history.replaceState({}, '', url);
+}
+const urlParams = new URLSearchParams(window.location.search);
+const vp = urlParams.get('view');
+if(vp === 'zh') setLang('zh');
+else if(vp === 'en') setLang('en');
+else setLang('bilingual');
+document.querySelectorAll('.ti a[data-lang]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); setLang(a.dataset.lang); });
+});
+
+const links = document.querySelectorAll('.pnav a');
+const sections = document.querySelectorAll('article[id], div[id="overview"]');
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => {
+    if(en.isIntersecting){
+      links.forEach(l => l.classList.remove('on'));
+      const m = document.querySelector('.pnav a[href="#'+en.target.id+'"]');
+      if(m) m.classList.add('on');
+    }
+  });
+},{threshold:0.2,rootMargin:'-55px 0px -40% 0px'});
+sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
